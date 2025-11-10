@@ -7,6 +7,10 @@ interface ObservationDataProps {
     observations: Observation[];
 }
 export default function ObservationData({observations}: ObservationDataProps) {
+    if (!observations.length) {
+        return <></>;
+    }
+    
     return (
         <>
             <p>Count: {observations.length}</p>
