@@ -1,0 +1,28 @@
+{
+  "value": [
+    {
+      "@iot.id": 1,
+      "name": "Groundwater Site A",
+      "Observations": [
+        {
+          "@iot.id": 120,
+          "result": 6.3,
+          "resultTime": "2025-11-10T12:00:00Z",
+          "Datastream": {
+            "@iot.id": 50,
+            "name": "Temperature"
+          }
+        },
+        {
+          "@iot.id": 121,
+          "result": 10.2,
+          "resultTime": "2025-11-10T12:05:00Z",
+          "Datastream": {
+            "@iot.id": 51,
+            "name": "Conductivity"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3,23 +3,26 @@ import Image from "next/image";
 import FeatureDropdown from "./components/FeatureDropdown";
 import { useEffect, useState } from "react";
 import { API_URL } from "./constants";
-import { FeatureOfInterest } from "./types/FeatureOfInterest";
+import { FeatureOfInterest, Datastream, Observation } from "./types/types";
 import DatastreamDropdown from "./components/DatastreamDropdown";
-import { Datastream } from "./types/Datastream";
 
 export default function Home() {
   const [features, setFeatures] = useState<FeatureOfInterest[]>([]);
-  const [selectedFeature, setSelectedFeature] = useState("");
   const [datastreams, setDatastreams] = useState<Datastream[]>([]);
+  const [observations, setObservations] = useState<Observation[]>([]);
+
+  const [selectedFeature, setSelectedFeature] = useState("");
   const [selectedDatastream, setSelectedDatstream] = useState("");
 
-  let features_request_args: string = "?$select=@iot.id,name&$top=10";
-  let datastream_request_args: string = "?$filter=Observations/FeatureOfInterest/id%20eq%20"
+  let request_args = "?$top=5&$select=@iot.id,name&" +
+    "$expand=Observations($top=5;$select=@iot.id,result,resultTime;" +
+    "$expand=Datastream($select=@iot.id,name))"
 
+  // Pull all FeaturesOfInterests and any attached Observations and their Datastreams
   useEffect(() => {
-    const fetchFeatures = async () => {
+    const pullData = async () => {
       try {
-        const response = await fetch(API_URL + "FeaturesOfInterest" + features_request_args);
+        const response = await fetch(API_URL + "FeaturesOfInterest" + request_args);
         if (!response.ok) {
           throw new Error("Failed to fetch FeaturesOfInterest");
         }
@@ -30,37 +33,37 @@ export default function Home() {
       }
     };
 
-    fetchFeatures();
+    pullData();
   }, []);
 
+  // Populate the list of Datastreams based on the FeatureOfInterest the user has selected in the dropdown
   useEffect(() => {
     if (!selectedFeature) {
       setDatastreams([]);
+      setObservations([]);
       return;
     }
 
-    const fetchDatastreams = async () => {
-      try {
-        console.log("Fetching data");
-        const response = await fetch(API_URL + "Datastreams" + datastream_request_args + selectedFeature);
-        if (!response.ok) {
-          throw new Error("Failed to fetch Datastreams");
-        }
-        const data: { value: Datastream[] } = await response.json();
-        setDatastreams(data.value || []);
-      } catch (error) {
-        console.error("Error fetching Datastreams:", error);
-      }
-    };
+    // find the object representing the feature selected by the user; exit cleanly if not found for some reason
+    const feature = features.find((f) => f["@iot.id"] === Number(selectedFeature));
+    if (!feature) return;
 
-    fetchDatastreams();
-  }, [selectedFeature]);
+    // Read all available datastreams from the selected feature
+    setDatastreams(feature.Observations.map(o => o.Datastream));
+    setObservations(feature.Observations);
+
+  }, [selectedFeature, features]);
+
+  useEffect(() => {
+    console.log("Observations updated:", observations);
+  }, [observations]);
+
 
   return (
     <>
-    <FeatureDropdown features={features} selectedFeature={selectedFeature} setSelectedFeature={setSelectedFeature}/>
-    <DatastreamDropdown datastreams={datastreams} selectedDatastream={selectedDatastream} setSelectedDatastream={setSelectedDatstream} />
+      <FeatureDropdown features={features} selectedFeature={selectedFeature} setSelectedFeature={setSelectedFeature} />
+      <DatastreamDropdown datastreams={datastreams} selectedDatastream={selectedDatastream} setSelectedDatastream={setSelectedDatstream} />
     </>
-    
+
   );
 }

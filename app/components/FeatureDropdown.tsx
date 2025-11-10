@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, ChangeEvent } from "react";
 import { API_URL } from "../constants";
-import { FeatureOfInterest } from "../types/FeatureOfInterest";
+import { FeatureOfInterest } from "../types/types";
 
 interface FeatureDropdownProps {
   features: FeatureOfInterest[],
