@@ -50,14 +50,27 @@ export default function Home() {
 
     // Read all available datastreams from the selected feature
     setDatastreams(feature.Observations.map(o => o.Datastream));
-    setObservations(feature.Observations);
 
   }, [selectedFeature, features]);
 
   useEffect(() => {
-    console.log("Observations updated:", observations);
-  }, [observations]);
+    if (!selectedFeature || !selectedDatastream) {
+      setObservations([]);
+      return;
+    }
 
+    const feature = features.find((f) => f["@iot.id"] === Number(selectedFeature));
+    if (!feature) return;
+    console.log("DS " + selectedDatastream);
+    const obs = feature.Observations.filter(
+      (o) => o.Datastream["@iot.id"] === Number(selectedDatastream)
+    );
+    setObservations(obs);
+  }, [selectedDatastream, selectedFeature, features]);
+
+  useEffect(() => {
+    console.log(observations);
+  }, [selectedDatastream, selectedFeature, features]);
 
   return (
     <>
