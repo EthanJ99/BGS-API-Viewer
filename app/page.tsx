@@ -13,16 +13,13 @@ export default function Home() {
   const [datastreams, setDatastreams] = useState<Datastream[]>([]);
   const [selectedDatastream, setSelectedDatstream] = useState("");
 
-  let request_args: string = "?$select=@iot.id,name&$top=10";
-
-// Datastreams
-  //let datastream_request_args: string = "?$select=@iot.id,name&$top=10&$expand=Observations($top=1;$expand=Datastream)"
+  let features_request_args: string = "?$select=@iot.id,name&$top=10";
   let datastream_request_args: string = "?$filter=Observations/FeatureOfInterest/id%20eq%20"
 
   useEffect(() => {
     const fetchFeatures = async () => {
       try {
-        const response = await fetch(API_URL + "FeaturesOfInterest" + request_args);
+        const response = await fetch(API_URL + "FeaturesOfInterest" + features_request_args);
         if (!response.ok) {
           throw new Error("Failed to fetch FeaturesOfInterest");
         }
@@ -46,13 +43,10 @@ export default function Home() {
       try {
         console.log("Fetching data");
         const response = await fetch(API_URL + "Datastreams" + datastream_request_args + selectedFeature);
-        
-        console.log(datastream_request_args);
         if (!response.ok) {
           throw new Error("Failed to fetch Datastreams");
         }
         const data: { value: Datastream[] } = await response.json();
-        console.log(data.value);
         setDatastreams(data.value || []);
       } catch (error) {
         console.error("Error fetching Datastreams:", error);
