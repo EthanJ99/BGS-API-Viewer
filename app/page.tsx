@@ -1,65 +1,72 @@
+'use client'
 import Image from "next/image";
+import FeatureDropdown from "./components/FeatureDropdown";
+import { useEffect, useState } from "react";
+import { API_URL } from "./constants";
+import { FeatureOfInterest } from "./types/FeatureOfInterest";
+import DatastreamDropdown from "./components/DatastreamDropdown";
+import { Datastream } from "./types/Datastream";
 
 export default function Home() {
+  const [features, setFeatures] = useState<FeatureOfInterest[]>([]);
+  const [selectedFeature, setSelectedFeature] = useState("");
+  const [datastreams, setDatastreams] = useState<Datastream[]>([]);
+  const [selectedDatastream, setSelectedDatstream] = useState("");
+
+  let request_args: string = "?$select=@iot.id,name&$top=10";
+
+// Datastreams
+  //let datastream_request_args: string = "?$select=@iot.id,name&$top=10&$expand=Observations($top=1;$expand=Datastream)"
+  let datastream_request_args: string = "?$filter=Observations/FeatureOfInterest/id%20eq%20"
+
+  useEffect(() => {
+    const fetchFeatures = async () => {
+      try {
+        const response = await fetch(API_URL + "FeaturesOfInterest" + request_args);
+        if (!response.ok) {
+          throw new Error("Failed to fetch FeaturesOfInterest");
+        }
+        const data: { value: FeatureOfInterest[] } = await response.json();
+        setFeatures(data.value);
+      } catch (error) {
+        console.error("Error fetching FeaturesOfInterest:", error);
+      }
+    };
+
+    fetchFeatures();
+  }, []);
+
+  useEffect(() => {
+    if (!selectedFeature) {
+      setDatastreams([]);
+      return;
+    }
+
+    const fetchDatastreams = async () => {
+      try {
+        console.log("Fetching data");
+        const response = await fetch(API_URL + "Datastreams" + datastream_request_args + selectedFeature);
+        
+        console.log(datastream_request_args);
+        if (!response.ok) {
+          throw new Error("Failed to fetch Datastreams");
+        }
+        const data: { value: Datastream[] } = await response.json();
+        console.log(data.value);
+        setDatastreams(data.value || []);
+      } catch (error) {
+        console.error("Error fetching Datastreams:", error);
+      }
+    };
+
+    fetchDatastreams();
+  }, [selectedFeature]);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+    <FeatureDropdown features={features} selectedFeature={selectedFeature} setSelectedFeature={setSelectedFeature}/>
+    <DatastreamDropdown datastreams={datastreams} selectedDatastream={selectedDatastream} setSelectedDatastream={setSelectedDatstream} />
+    </>
+    
   );
 }
