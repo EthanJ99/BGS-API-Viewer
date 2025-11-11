@@ -7,10 +7,14 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 * React
 * chart.js
 * react-chartjs-2
+* tailwind
 
 ## Running
 First, install packages
-```npm install```
+
+```
+npm install
+```
 
 Then, run the development server:
 
