@@ -33,8 +33,8 @@ export default function LineChart({ observations }: LineChartProps){
       {
         label: "Result",
         data: chart_data, // X Axis
-        borderColor: "rgba(75, 192, 192, 1)",
-        backgroundColor: "rgba(190, 75, 192, 0.2)",
+        borderColor: "rgba(234, 26, 54, 1)",
+        backgroundColor: "rgba(234, 26, 54, 0.2)",
         tension: 0.3, // smooth line
       },
     ],

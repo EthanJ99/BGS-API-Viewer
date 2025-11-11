@@ -14,11 +14,12 @@ export default function Home() {
     const [datastreams, setDatastreams] = useState<Datastream[]>([]);
     const [observations, setObservations] = useState<Observation[]>([]);
     const [isLoading, setIsLoading] = useState(false);
+    const [isError, setIsError] = useState(false);
 
     const [selectedFeature, setSelectedFeature] = useState("");
     const [selectedDatastream, setSelectedDatstream] = useState("");
 
-    let request_args = "?$top=10&$select=@iot.id,name&" +
+    let request_args = "?$select=@iot.id,name&" +
         "$expand=Observations($top=1000;$select=@iot.id,result,resultTime;" +
         "$expand=Datastream($select=@iot.id,name))"
 
@@ -36,6 +37,7 @@ export default function Home() {
                 setFeatures(data.value);
             } catch (error) {
                 console.error("Error fetching FeaturesOfInterest:", error);
+                setIsError(true);
             } finally {
                 setIsLoading(false);
             }
@@ -87,10 +89,12 @@ export default function Home() {
     }, [selectedDatastream, selectedFeature, features]);
 
     return (
-        <div className="flex flex-col h-screen "> 
+        <div className="flex flex-col h-screen bg-gray-200"> 
             <div className="flex gap-4 p-2">
-                {isLoading ? (
-                    <p className="flex-1 text-center">Loading...</p>
+                {isLoading || isError ? (
+                    <p className="flex-1 text-center font-bold">
+                        {isLoading ? "Loading! This may take a minute..." : "Error reading data from BGS API."}
+                    </p>
                 ) : (<>
                     <FeatureDropdown features={features} selectedFeature={selectedFeature} setSelectedFeature={setSelectedFeature} />
                     <DatastreamDropdown datastreams={datastreams} selectedDatastream={selectedDatastream} setSelectedDatastream={setSelectedDatstream} />
