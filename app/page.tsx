@@ -7,6 +7,7 @@ import { FeatureOfInterest, Datastream, Observation } from "./types/types";
 import DatastreamDropdown from "./components/DatastreamDropdown";
 import { getMax, getMean, getMin } from "./util/calc";
 import ObservationData from "./components/ObservationData";
+import LineChart from "./components/LineChart";
 
 export default function Home() {
     const [features, setFeatures] = useState<FeatureOfInterest[]>([]);
@@ -86,6 +87,7 @@ export default function Home() {
             <FeatureDropdown features={features} selectedFeature={selectedFeature} setSelectedFeature={setSelectedFeature} />
             <DatastreamDropdown datastreams={datastreams} selectedDatastream={selectedDatastream} setSelectedDatastream={setSelectedDatstream} />
             <ObservationData observations={observations} />
+            <LineChart observations={observations} />
         </>
 
     );
