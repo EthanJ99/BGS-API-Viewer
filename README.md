@@ -1,6 +1,3 @@
-## Background
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
 ## Requirements and Libraries 
 * npm
 * nextjs
@@ -98,8 +95,6 @@ After this, there was just some cleanup and basic styling to make the app more p
   * I chose not to do this as it is a lot of excess boilerplate code for such a small project. 
 * Add custom styling/a theme library
   * I felt it better to demonstrate skills in problem solving and proper development practices over spending time on styling, however this is of course extremely important in live web apps.
-* Better filtering of data
-  * Some of the selected Features and Datastreams don't have any data that can be charted (e.g. some point to empty datastreams with no observations). It would improve the app if these were removed from the list.
 
 ## Sources & references
 * Removing duplicates from lists/arrays - https://claritydev.net/blog/removing-duplicates-with-map-in-javascript

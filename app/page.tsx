@@ -97,7 +97,7 @@ export default function Home() {
                     </p>
                 ) : (<>
                     <FeatureDropdown features={features} selectedFeature={selectedFeature} setSelectedFeature={setSelectedFeature} />
-                    <DatastreamDropdown datastreams={datastreams} selectedDatastream={selectedDatastream} setSelectedDatastream={setSelectedDatstream} />
+                    <DatastreamDropdown datastreams={datastreams} selectedDatastream={selectedDatastream} setSelectedDatastream={setSelectedDatstream} disabled={!datastreams.length ? true : false}/>
                     </>
                 )}
             </div>

@@ -24,7 +24,9 @@ export default function DatastreamDropdown({datastreams, selectedDatastream, set
         className="border rounded px-2 py-1"
         disabled={disabled}
       >
-        <option value="">Choose a Datastream</option>
+        <option value="">
+            {disabled ? "No data available" : "Choose a Datastream"}
+        </option>
         {datastreams.map((datastream) => (
           <option key={"datastream_" + datastream["@iot.id"]} value={datastream["@iot.id"]}>
             {datastream.name}
