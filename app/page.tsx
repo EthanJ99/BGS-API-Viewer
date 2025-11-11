@@ -83,12 +83,20 @@ export default function Home() {
     }, [selectedDatastream, selectedFeature, features]);
 
     return (
-        <>
-            <FeatureDropdown features={features} selectedFeature={selectedFeature} setSelectedFeature={setSelectedFeature} />
-            <DatastreamDropdown datastreams={datastreams} selectedDatastream={selectedDatastream} setSelectedDatastream={setSelectedDatstream} />
-            <ObservationData observations={observations} />
-            <LineChart observations={observations} />
-        </>
+        <div className="flex flex-col h-screen"> 
+            <div className="flex gap-4 p-2">
+                <FeatureDropdown features={features} selectedFeature={selectedFeature} setSelectedFeature={setSelectedFeature} />
+                <DatastreamDropdown datastreams={datastreams} selectedDatastream={selectedDatastream} setSelectedDatastream={setSelectedDatstream} />
+            </div>
+
+            <div className="p-2"><ObservationData observations={observations} /></div>
+            
+
+            <div className="flex-1 p-2">
+                <LineChart observations={observations} />
+            </div>
+            
+        </div>
 
     );
 }

@@ -13,7 +13,7 @@ interface DatastreamDropdownProps {
 
 export default function DatastreamDropdown({datastreams, selectedDatastream, setSelectedDatastream, disabled}: DatastreamDropdownProps) {
   return (
-    <div>
+    <div className="flex-1 text-center">
       <label htmlFor="datastream-select" className="mr-2">
         Select Datastream:
       </label>

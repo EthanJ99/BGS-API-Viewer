@@ -13,7 +13,7 @@ interface FeatureDropdownProps {
 export default function FeatureDropdown({features, selectedFeature, setSelectedFeature}: FeatureDropdownProps) {
   console.log(selectedFeature);
   return (
-    <div>
+    <div className="flex-1 text-center">
       <label htmlFor="feature-select" className="mr-2">
         Select Feature:
       </label>

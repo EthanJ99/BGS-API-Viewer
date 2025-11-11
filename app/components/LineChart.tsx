@@ -50,10 +50,11 @@ export default function LineChart({ observations }: LineChartProps){
         title: { display: true, text: "Result" },
       },
     },
+    maintainAspectRatio: false
   };
 
   return (
-    <div>
+    <div className="w-full h-full">
       <Line data={data} options={options} />
     </div>
   );
