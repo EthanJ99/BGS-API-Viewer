@@ -34,3 +34,12 @@ This query takes advantage of some features of the FROST API:
 Todo:
 * Explain limitations of this approach (would require multiple requests to get table data)
 * Discuss new query which pulls in more data at once and then is sorted by typescript/react code
+* Rename ugly "@iot.id" field to just "id" or similar for cleaning editing
+  * I don't think using this name is too bad a practice as it matches the name of the field in the API spec, however the code would look cleaner overall with a different name.
+* Add loading/temporary components to appear before data has been fetched.
+* Turn the Datastream dropdown and Feature dropdown into a generic component as they are so similar.
+* Add custom styling/a theme library
+* Add chart
+
+## Sources
+* Removing duplicates from lists/arrays - https://claritydev.net/blog/removing-duplicates-with-map-in-javascript

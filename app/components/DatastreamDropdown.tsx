@@ -26,7 +26,7 @@ export default function DatastreamDropdown({datastreams, selectedDatastream, set
       >
         <option value="">Choose a Datastream</option>
         {datastreams.map((datastream) => (
-          <option key={datastream["@iot.id"]} value={datastream["@iot.id"]}>
+          <option key={"datastream_" + datastream["@iot.id"]} value={datastream["@iot.id"]}>
             {datastream.name}
           </option>
         ))}

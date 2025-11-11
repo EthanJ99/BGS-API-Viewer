@@ -26,8 +26,8 @@ export default function FeatureDropdown({features, selectedFeature, setSelectedF
         
         <option value="">Choose a Feature</option>
         {features.map((feature) => (
-          <option key={feature["@iot.id"]} value={feature["@iot.id"]}>
-            {feature.name}
+          <option key={"feature_" + feature["@iot.id"]} value={feature["@iot.id"]}>
+            {feature["@iot.id"]} - {feature.name}
           </option>
         ))}
       </select>
