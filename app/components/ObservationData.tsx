@@ -12,7 +12,7 @@ export default function ObservationData({observations}: ObservationDataProps) {
     }
     
     return (
-        <ul className="flex w-full">
+        <ul className="flex w-full font-bold">
             <li className="flex-1 text-center">Count: {getCount(observations)}</li>
             <li className="flex-1 text-center">Min: {getMin(observations)}</li>
             <li className="flex-1 text-center">Max: {getMax(observations)}</li>

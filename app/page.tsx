@@ -13,6 +13,7 @@ export default function Home() {
     const [features, setFeatures] = useState<FeatureOfInterest[]>([]);
     const [datastreams, setDatastreams] = useState<Datastream[]>([]);
     const [observations, setObservations] = useState<Observation[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
 
     const [selectedFeature, setSelectedFeature] = useState("");
     const [selectedDatastream, setSelectedDatstream] = useState("");
@@ -24,6 +25,7 @@ export default function Home() {
     // Pull all FeaturesOfInterests and any attached Observations and their Datastreams
     useEffect(() => {
         const pullData = async () => {
+            setIsLoading(true);
             try {
                 const response = await fetch(API_URL + "FeaturesOfInterest" + request_args);
                 if (!response.ok) {
@@ -34,6 +36,8 @@ export default function Home() {
                 setFeatures(data.value);
             } catch (error) {
                 console.error("Error fetching FeaturesOfInterest:", error);
+            } finally {
+                setIsLoading(false);
             }
         };
 
@@ -83,13 +87,20 @@ export default function Home() {
     }, [selectedDatastream, selectedFeature, features]);
 
     return (
-        <div className="flex flex-col h-screen"> 
+        <div className="flex flex-col h-screen "> 
             <div className="flex gap-4 p-2">
-                <FeatureDropdown features={features} selectedFeature={selectedFeature} setSelectedFeature={setSelectedFeature} />
-                <DatastreamDropdown datastreams={datastreams} selectedDatastream={selectedDatastream} setSelectedDatastream={setSelectedDatstream} />
+                {isLoading ? (
+                    <p className="flex-1 text-center">Loading...</p>
+                ) : (<>
+                    <FeatureDropdown features={features} selectedFeature={selectedFeature} setSelectedFeature={setSelectedFeature} />
+                    <DatastreamDropdown datastreams={datastreams} selectedDatastream={selectedDatastream} setSelectedDatastream={setSelectedDatstream} />
+                    </>
+                )}
             </div>
 
-            <div className="p-2"><ObservationData observations={observations} /></div>
+            <div className="p-2">
+                <ObservationData observations={observations} />
+            </div>
             
 
             <div className="flex-1 p-2">

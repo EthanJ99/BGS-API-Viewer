@@ -44,7 +44,7 @@ export default function LineChart({ observations }: LineChartProps){
     responsive: true,
     scales: {
       x: {
-        title: { display: true, text: "Date" },
+        title: { display: true, text: "Date", },
       },
       y: {
         title: { display: true, text: "Result" },

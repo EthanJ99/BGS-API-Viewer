@@ -26,5 +26,5 @@ export function getMean(observations: Observation[]) {
     return 0.0;
   }
   const sum = observations.reduce((acc, o) => acc + Number(o.result), 0);
-  return sum / observations.length;
+  return (sum / observations.length).toFixed(2);
 };
