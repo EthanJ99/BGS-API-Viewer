@@ -1,6 +1,5 @@
 "use client";
 
-import React, { useMemo } from "react";
 import { Line } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -11,6 +10,7 @@ import {
   Tooltip,
 } from "chart.js";
 import { Observation } from "../types/types";
+import { useMemo } from "react";
 
 // Register Chart.js components
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip);
@@ -22,9 +22,9 @@ interface LineChartProps {
 export default function LineChart({ observations }: LineChartProps){
 
   // Due to datetime format used (e.g. 2025-11-12T08:00:00Z), can just sort the strings alphabetically
-  const sorted_data = [...observations].sort((a, b) => a.resultTime.localeCompare(b.resultTime));
-  const chart_labels = sorted_data.map((o) => o.resultTime);
-  const chart_data = sorted_data.map((o) => Number(o.result));
+  const sorted_data = useMemo(() => [...observations].sort((a, b) => a.resultTime.localeCompare(b.resultTime)), [observations]);
+  const chart_labels = useMemo(() => sorted_data.map((o) => o.resultTime), [sorted_data]);
+  const chart_data = useMemo(() => sorted_data.map((o) => Number(o.result)), [sorted_data]);
 
 
   const data = {
