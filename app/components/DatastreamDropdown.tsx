@@ -1,7 +1,5 @@
 'use client'
 
-import React, { useEffect, useState, ChangeEvent } from "react";
-import { API_URL } from "../constants";
 import { Datastream } from "../types/types";
 
 interface DatastreamDropdownProps {

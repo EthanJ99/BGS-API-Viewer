@@ -1,11 +1,9 @@
 'use client'
-import Image from "next/image";
 import FeatureDropdown from "./components/FeatureDropdown";
 import { useEffect, useState } from "react";
 import { API_URL } from "./constants";
 import { FeatureOfInterest, Datastream, Observation } from "./types/types";
 import DatastreamDropdown from "./components/DatastreamDropdown";
-import { getMax, getMean, getMin } from "./util/calc";
 import ObservationData from "./components/ObservationData";
 import LineChart from "./components/LineChart";
 
@@ -19,16 +17,18 @@ export default function Home() {
     const [selectedFeature, setSelectedFeature] = useState("");
     const [selectedDatastream, setSelectedDatstream] = useState("");
 
-    let request_args = "?$select=@iot.id,name&" +
+
+    useEffect(() => {
+        // This request will pull all available FeaturesOfInterests, but limit to 1000 observations for each to avoid excess load
+        const request_args = "?$select=@iot.id,name&" +
         "$expand=Observations($top=1000;$select=@iot.id,result,resultTime;" +
         "$expand=Datastream($select=@iot.id,name))"
 
-    // Pull all FeaturesOfInterests and any attached Observations and their Datastreams
-    useEffect(() => {
         const pullData = async () => {
             setIsLoading(true);
             try {
                 const response = await fetch(API_URL + "FeaturesOfInterest" + request_args);
+
                 if (!response.ok) {
                     throw new Error("Failed to fetch FeaturesOfInterest");
                 }
@@ -66,7 +66,6 @@ export default function Home() {
             );
 
         setDatastreams(uniqueDatastreams);
-
     }, [selectedFeature, features]);
 
     useEffect(() => {
@@ -77,15 +76,12 @@ export default function Home() {
 
         const feature = features.find((f) => f["@iot.id"] === Number(selectedFeature));
         if (!feature) return;
-        console.log("DS " + selectedDatastream);
+
         const obs = feature.Observations.filter(
             (o) => o.Datastream["@iot.id"] === Number(selectedDatastream)
         );
-        setObservations(obs);
-    }, [selectedDatastream, selectedFeature, features]);
 
-    useEffect(() => {
-        console.log(observations);
+        setObservations(obs);
     }, [selectedDatastream, selectedFeature, features]);
 
     return (

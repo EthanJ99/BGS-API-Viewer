@@ -1,7 +1,5 @@
 'use client'
 
-import React, { useEffect, useState, ChangeEvent } from "react";
-import { API_URL } from "../constants";
 import { FeatureOfInterest } from "../types/types";
 
 interface FeatureDropdownProps {
