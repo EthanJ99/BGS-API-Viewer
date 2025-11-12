@@ -104,7 +104,7 @@ export default function Home() {
             
 
             <div className="flex-1 p-2">
-                <LineChart observations={observations} />
+                {selectedDatastream && <LineChart observations={observations} />}
             </div>
             
         </div>
